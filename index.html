@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>QulayKurs - eng qulay onlayn kurslar</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <button class="brand" type="button" data-action="home">
+        <span class="brand-icon">Q</span>
+        <span>QulayKurs</span>
+      </button>
+      <button class="telegram-button" type="button" id="openTelegram">
+        Telegram kanal
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Kunlik foydali takliflar</span>
+          <h1>Sizga kerakli mahsulotni <em>qulay narxda</em> toping.</h1>
+          <p>Chegirmalar, ishonchli do'konlar va onlayn kurslarni bir joyda ko'ring.</p>
+          <form class="search" id="searchForm">
+            <input id="searchInput" type="search" placeholder="Mahsulot yoki xizmatni qidiring..." />
+            <button type="submit">Qidirish</button>
+          </form>
+        </div>
+        <div class="hero-card">
+          <span>BUGUN</span>
+          <strong id="dealCount">6 ta</strong>
+          <p>yangi va foydali taklif</p>
+          <button type="button" data-action="latest">Eng yangilarni ko'rish</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Yo'nalishlar</span>
+            <h2>Qidiryapsizmi?</h2>
+          </div>
+        </div>
+        <div class="categories" id="categories"></div>
+      </section>
+
+      <section class="section deals-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Tanlangan takliflar</span>
+            <h2 id="dealTitle">Bugungi eng foydalilar</h2>
+          </div>
+          <button class="outline-button" type="button" id="addLinkButton">Taklif qo'shish</button>
+        </div>
+        <div class="deals" id="dealGrid"></div>
+      </section>
+
+      <section class="subscribe">
+        <div>
+          <span class="eyebrow light">Xabarlardan qolmang</span>
+          <h2>Eng yaxshi chegirmalar Telegram kanalida.</h2>
+        </div>
+        <button type="button" id="subscribeButton">Kanalga o'tish</button>
+      </section>
+    </main>
+
+    <div class="backdrop" id="backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" id="closeModal" aria-label="Yopish">x</button>
+        <span class="eyebrow">Yangi havola</span>
+        <h2 id="modalTitle">Taklif qo'shish</h2>
+        <form id="linkForm">
+          <label>
+            <span>Nomi</span>
+            <input name="name" required placeholder="Masalan: Sifatli headphones" />
+          </label>
+          <label>
+            <span>Yo'nalish</span>
+            <select name="category" id="categorySelect" required></select>
+          </label>
+          <label>
+            <span>Affiliate havola</span>
+            <input name="url" type="url" required placeholder="https://..." />
+          </label>
+          <label>
+            <span>Narx yoki chegirma</span>
+            <input name="price" required placeholder="Masalan: 299 000 so'm" />
+          </label>
+          <button class="submit-button" type="submit">Taklifni saqlash</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
